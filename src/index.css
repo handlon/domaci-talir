@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream-50 text-espresso font-body;
+  }
+
+  ::selection {
+    @apply bg-sage/40 text-espresso;
+  }
+
+  /* Themed focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid theme('colors.forest.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+           font-body font-semibold tracking-wide transition-all duration-300
+           cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest text-cream-50 shadow-soft
+           hover:bg-forest-600 hover:-translate-y-0.5 hover:shadow-card
+           active:translate-y-0 focus-visible:outline-amber;
+  }
+
+  .btn-amber {
+    @apply btn bg-amber text-white shadow-soft
+           hover:bg-amber-light hover:-translate-y-0.5 hover:shadow-card
+           active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply btn border border-forest/40 bg-transparent text-forest
+           hover:bg-forest hover:text-cream-50 hover:-translate-y-0.5;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-body text-sm font-semibold uppercase
+           tracking-[0.2em] text-wood;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-600 leading-[1.1] text-forest
+           sm:text-5xl lg:text-[3.4rem];
+  }
+
+  /* subtle paper/grain texture layer */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
